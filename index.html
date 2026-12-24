@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Shades by Kiran — Scientist by profession, Artist by passion</title>
+<meta name="description" content="Shades by Kiran: paintings, portraits, commissions and small artwork editions by Kiran — a scientist who paints, and an artist who questions like a scientist." />
+<!--
+  Shades by Kiran — one static HTML file + an assets/ folder.
+  No build step, no server. To host it free (e.g. GitHub Pages):
+  put this file and the assets folder in a repo and enable Pages.
+
+  EDITING (see assets/README-EDITING.md for the full guide):
+  - All writings ......... assets/content.js       (SITE_TEXT)
+  - Gallery drawings ..... assets/gallery-data.js  (show: false hides one)
+  You should not need to edit this file to change words or drawings.
+  The text below is only a fallback; content.js overwrites it on load.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0b; --bg2:#111113; --ink:#ece7dd; --muted:#a49c8d;
+    --gold:#c9a45c; --line:rgba(236,231,221,.14);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Karla",-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip;max-width:100%}
+  .hero>*,.story-grid>*,.edition>*,.science-grid>*,.gallery>*{min-width:0}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--gold);text-decoration:none}
+  button{font-family:inherit;cursor:pointer;min-height:2.25rem}
+  ::selection{background:var(--gold);color:#141310}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.9rem clamp(1.1rem,4vw,3rem);
+    background:linear-gradient(rgba(10,10,11,.92),rgba(10,10,11,.75) 70%,transparent);
+    backdrop-filter:blur(6px);
+  }
+  nav .brand{font-family:var(--serif);font-size:1.25rem;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+  nav .brand em{color:var(--gold);font-style:italic}
+  nav .links{display:flex;gap:clamp(.9rem,3vw,2rem);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+  nav .links a{color:var(--muted);padding:.45rem 0;transition:color .3s}
+  nav .links a:hover{color:var(--ink)}
+  @media(max-width:640px){
+    nav{padding:.7rem 1rem;flex-wrap:wrap;row-gap:.1rem}
+    nav .brand{font-size:1.08rem}
+    nav .links{gap:.95rem;font-size:.72rem;letter-spacing:.07em;flex-wrap:wrap}
+    nav .links a{padding:.5rem 0}
+  }
+
+  section{padding:clamp(4rem,10vw,7.5rem) clamp(1.1rem,5vw,4rem);max-width:1240px;margin:0 auto}
+  .kicker{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0}
+  h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:1.2rem}
+  .lede{font-size:clamp(1.02rem,1.6vw,1.15rem);color:#d8d2c4;max-width:62ch}
+  .lede + .lede{margin-top:1rem}
+  .rule{width:64px;height:1px;background:var(--gold);margin:1.6rem 0;border:0}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;max-width:none;display:grid;align-items:center;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);width:100%;gap:clamp(2rem,6vw,6rem);
+    padding-top:7rem;
+  }
+  .hero .inner{max-width:1240px;margin:0 auto;width:100%;display:contents}
+  .hero h1{font-size:clamp(3.2rem,8.5vw,6.8rem);letter-spacing:.01em}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .tagline{
+    font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.8rem);
+    color:#d8d2c4;margin:1.4rem 0 0;
+  }
+  .hero .intro{color:var(--muted);max-width:52ch;margin-top:1.4rem;font-size:1.02rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.4rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;border-radius:999px;
+    font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+    border:1px solid var(--gold);transition:background .35s,color .35s,transform .35s;
+  }
+  .btn.solid{background:var(--gold);color:#171510}
+  .btn.solid:hover{background:#dcbc7d;transform:translateY(-2px)}
+  .btn.ghost{color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+  .hero-figure{position:relative;justify-self:center;width:min(430px,88vw);max-width:100%}
+  .hero-figure::before{
+    content:"";position:absolute;inset:-18px;border:1px solid var(--line);pointer-events:none;
+  }
+  .hero-figure img{width:100%;animation:heroZoom 14s ease-in-out infinite alternate}
+  .hero-figure figcaption{
+    margin-top:1.1rem;text-align:center;font-family:var(--serif);font-style:italic;
+    color:var(--muted);font-size:1.05rem;
+  }
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+  .scroll-hint{
+    grid-column:1/-1;text-align:center;color:var(--muted);font-size:.75rem;
+    letter-spacing:.3em;text-transform:uppercase;margin-top:1rem;
+  }
+  .scroll-hint span{display:block;font-size:1rem;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @media(max-width:860px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:2.2rem;padding-top:6rem;text-align:left}
+    .hero-figure{order:-1;width:min(320px,80vw)}
+  }
+
+  /* ---------- reveal animation ---------- */
+  /* Content is visible by default; scroll-reveal is progressive enhancement
+     via CSS scroll-driven animations where supported. */
+  @supports (animation-timeline: view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .hero .reveal{animation:riseHero .9s cubic-bezier(.2,.65,.25,1) both;animation-timeline:auto}
+    .hero .reveal.d1{animation-delay:.15s}
+  }
+  @keyframes rise{from{transform:translateY(34px)}to{transform:none}}
+  @keyframes riseHero{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  /* ---------- story ---------- */
+  .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+  .story-grid figure{margin:0}
+  .story-grid img{width:100%;border:1px solid var(--line)}
+  .story-grid figcaption{margin-top:.9rem;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.05rem}
+  @media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- gallery (sorted & filterable by medium) ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:2.2rem 0 .4rem}
+  .chip{
+    padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font-size:.78rem;letter-spacing:.09em;
+    text-transform:uppercase;font-weight:500;
+    transition:color .3s,border-color .3s,background .3s;
+  }
+  .chip .n{opacity:.6;font-size:.72rem;margin-left:.35rem;letter-spacing:0}
+  .chip:hover{color:var(--ink);border-color:var(--gold)}
+  .chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171510}
+  .gallery-count{color:var(--muted);font-size:.9rem;margin:.7rem 0 0;letter-spacing:.04em}
+  .gallery-count b{color:var(--ink);font-weight:600}
+  /* masonry columns built by script: natural proportions, no cropping */
+  .masonry{display:flex;gap:clamp(.9rem,2.5vw,1.8rem);align-items:flex-start;margin-top:2rem}
+  .masonry .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,2.3rem)}
+  figure.art{margin:0;min-width:0}
+  figure.art .frame{
+    display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--line);
+    background:var(--bg2);cursor:zoom-in;
+  }
+  figure.art .frame:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  figure.art img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.65,.25,1)}
+  figure.art:hover img{transform:scale(1.035)}
+  figure.art figcaption{padding:.7rem .15rem 0;color:var(--muted);font-size:.85rem;line-height:1.45}
+  figure.art figcaption strong{
+    display:block;font-family:var(--serif);font-weight:500;font-size:1.18rem;
+    color:var(--ink);letter-spacing:.02em;line-height:1.25;overflow-wrap:anywhere;
+  }
+  figure.art .medium{
+    display:inline-block;margin-top:.4rem;padding:.14rem .65rem;border:1px solid var(--line);
+    border-radius:999px;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);
+  }
+  @media(max-width:560px){
+    figure.art figcaption strong{font-size:1rem}
+    figure.art .medium{font-size:.6rem;padding:.1rem .5rem}
+    .chip{padding:.45rem .8rem;font-size:.72rem}
+  }
+  .gallery-more{text-align:center;margin-top:2.8rem}
+  .gallery-more[hidden]{display:none}
+  .gallery-more .remaining{display:block;color:var(--muted);font-size:.88rem;margin-top:.8rem}
+  .note{color:var(--muted);margin-top:2rem;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+
+  /* ---------- editions ---------- */
+  .edition{
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center;
+    padding:clamp(2.4rem,5vw,4rem) 0;border-top:1px solid var(--line);
+  }
+  .edition.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .edition.flip .edition-media{order:2}
+  @media(max-width:860px){
+    .edition,.edition.flip{grid-template-columns:minmax(0,1fr)}
+    .edition.flip .edition-media{order:0}
+  }
+  .edition h3{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:1rem}
+  .edition h3 em{color:var(--gold);font-style:italic}
+  .edition p{color:#d8d2c4;max-width:56ch;margin:0 0 1rem}
+  .edition .spec{color:var(--muted);font-size:.92rem;letter-spacing:.06em;margin:1.4rem 0}
+  .edition .spec b{color:var(--ink);font-weight:600}
+  .sign{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--gold)}
+
+  /* lenticular flip card */
+  .lenticular{
+    position:relative;max-width:440px;margin:0 auto;cursor:pointer;
+    perspective:900px;outline:none;
+  }
+  .lenticular .tilt{
+    position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;
+    box-shadow:0 30px 70px rgba(0,0,0,.65);
+  }
+  .lenticular img{width:100%;aspect-ratio:1;object-fit:cover}
+  .lenticular img.top{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+  .lenticular.show-top img.top{opacity:1}
+  .lenticular .shine{
+    position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,240,200,.22) 50%,transparent 65%);
+    background-size:250% 100%;background-position:120% 0;transition:background-position .6s ease;
+  }
+  .lenticular:hover .shine,.lenticular:focus-visible .shine{background-position:-40% 0}
+  .lenticular:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+  .flip-caption{
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    max-width:440px;margin:1rem auto 0;color:var(--muted);font-size:.9rem;
+  }
+  .flip-caption .state{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink)}
+  .flip-caption .hint{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;text-align:right}
+  .still{max-width:440px;margin:0 auto;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+  .still img{width:100%;aspect-ratio:1;object-fit:cover}
+
+  /* ---------- science x art ---------- */
+  .science{background:var(--bg2);border-block:1px solid var(--line);max-width:none}
+  .science .wrap{max-width:1240px;margin:0 auto}
+  .science-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+  @media(max-width:860px){.science-grid{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- commissions / footer ---------- */
+  .commissions{text-align:center}
+  .commissions .lede{margin-inline:auto}
+  .commissions .btn{margin-top:2.2rem}
+  footer{
+    border-top:1px solid var(--line);padding:3rem clamp(1.1rem,5vw,4rem) 3.5rem;
+    display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;
+    color:var(--muted);font-size:.9rem;max-width:1240px;margin:0 auto;
+  }
+  footer .fbrand{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+  footer a{padding:.5rem 0}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(5,5,6,.95);
+    display:none;align-items:center;justify-content:center;
+    padding:1rem clamp(.6rem,4vw,4.5rem);
+    padding-bottom:max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .lightbox.open{display:flex}
+  .lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.9rem;max-width:100%}
+  .lightbox img{
+    max-width:min(92vw,1020px);max-height:calc(100svh - 10.5rem);width:auto;height:auto;
+    object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.8);background:var(--bg2);
+  }
+  .lightbox figcaption{text-align:center;max-width:92vw}
+  .lightbox .lb-title{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.8rem);color:var(--ink);line-height:1.2}
+  .lightbox .lb-meta{color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-top:.3rem}
+  .lightbox .lb-meta .gold{color:var(--gold)}
+  .lightbox button{
+    border-radius:50%;background:rgba(17,17,19,.72);border:1px solid var(--line);
+    color:var(--ink);line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:border-color .3s,color .3s;
+  }
+  .lightbox button:hover{border-color:var(--gold);color:var(--gold)}
+  .lightbox button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lightbox .close{position:absolute;top:1rem;right:1rem;width:46px;height:46px;font-size:1.15rem;z-index:2}
+  .lightbox .nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;
+    font-size:1.6rem;z-index:2;
+  }
+  .lightbox .prev{left:.9rem}
+  .lightbox .next{right:.9rem}
+  @media(max-width:560px){
+    .lightbox{padding-inline:.5rem}
+    .lightbox .nav{width:44px;height:44px;top:auto;bottom:max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transform:none}
+    .lightbox .prev{left:1rem}
+    .lightbox .next{right:1rem}
+    .lightbox img{max-height:calc(100svh - 12rem)}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top" data-brand>Shades <em>by Kiran</em></a>
+  <div class="links">
+    <a href="#story" data-text="nav.story">Story</a>
+    <a href="#gallery" data-text="nav.gallery">Gallery</a>
+    <a href="#editions" data-text="nav.editions">Editions</a>
+    <a href="#commissions" data-text="nav.commissions">Commissions</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="reveal">
+    <p class="kicker" data-text="hero.kicker">Shades by Kiran</p>
+    <h1 id="hero-title">Scientist by profession,<br /><em>Artist by passion</em></h1>
+    <p class="tagline" data-text="hero.tagline">A scientist who paints, and an artist who questions like a scientist.</p>
+    <p class="intro" data-text="hero.intro">My art has grown with me through years of experimentation, across commissioned works, and alongside my academic journey. Each piece is part of my evolution — and a reminder that both science and art are lifelong works in progress.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#editions" data-text="hero.primaryButton">Artwork editions</a>
+      <a class="btn ghost" href="#gallery" data-text="hero.secondaryButton">View the work</a>
+    </div>
+  </div>
+  <figure class="hero-figure reveal in d1">
+    <img src="assets/hero-pen-portrait.jpg" alt="Pen portrait drawing by Kiran, half the face drawn in blue ink" />
+    <figcaption data-text="hero.caption">Drawn with a pen — no eraser, no second chances.</figcaption>
+  </figure>
+  <div class="scroll-hint" aria-hidden="true">Scroll<span>↓</span></div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="story-grid">
+    <figure class="reveal">
+      <img src="assets/collage-story.jpg" alt="Collage of Kiran's portraits and paintings around a photograph of the artist" loading="lazy" />
+      <figcaption data-text="story.caption">Years of faces, experiments and commissions — one ongoing journey.</figcaption>
+    </figure>
+    <div class="reveal d1">
+      <p class="kicker" data-text="story.kicker">The story</p>
+      <h2 data-text="story.heading">Everything I know came<br />from curiosity</h2>
+      <hr class="rule" />
+      <div data-paragraphs="story.paragraphs" data-para-class="lede">
+      <p class="lede">
+        I never had a formal education in art. Everything I know has come from curiosity,
+        observation, and learning from the resources I could find along the way. My interest
+        in art began later in life, but once it found me, I have held on to it ever since.
+      </p>
+      <p class="lede">
+        Alongside my journey as an artist, I have worn many hats — working in IT, interior
+        design, teaching, and research. I pursued my MSc and continued into my PhD, all while
+        nurturing my passion for art and creating works that connect with people.
+      </p>
+      <p class="lede">
+        Art has been my constant companion through these changes — a way to balance, to
+        express, and to grow. Each portrait, each painting, is part of that ongoing journey.
+      </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <p class="kicker reveal" data-text="gallery.kicker">Gallery</p>
+  <h2 class="reveal" data-text="gallery.heading">Sorted by medium</h2>
+  <p class="lede reveal" data-text="gallery.intro">Years of work from my own archive, grouped by the medium each piece was made in — paintings, colour pencil, graphite &amp; charcoal, pen, sanguine, pastels, digital work, cartoons and lenticular pieces. Choose a medium to see only those pieces; tap any artwork to view it larger, then move through the rest with the arrows.</p>
+  <div class="filters" id="gallery-filters" role="group" aria-label="Filter gallery by medium"></div>
+  <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
+  <div class="masonry" id="gallery-grid"></div>
+  <div class="gallery-more" id="gallery-more" hidden>
+    <button type="button" class="btn ghost" id="gallery-more-btn">Show more works</button>
+    <span class="remaining" id="gallery-remaining"></span>
+  </div>
+  <noscript><p class="note">Enable JavaScript to browse the gallery by medium, or see the work on
+    <a href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener">Instagram</a>.</p></noscript>
+  <p class="note reveal"><span data-text="gallery.printsNote">Prints of the paintings are available in different sizes — message me on</span>
+    <a href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener" data-instagram data-text="gallery.printsNoteLinkText">Instagram</a>.</p>
+</section>
+
+<!-- ================= EDITIONS ================= -->
+<section id="editions">
+  <p class="kicker reveal" data-text="editions.kicker">Artwork editions</p>
+  <h2 class="reveal" data-text="editions.heading">Small copies of<br />original artworks</h2>
+  <p class="lede reveal" data-text="editions.intro">These are not generic products. Each edition carries an original artwork of mine — and its story — into a small piece you can hold, tilt, and keep close.</p>
+
+  <!-- ShivaBuddha -->
+  <article class="edition">
+    <div class="edition-media reveal">
+      <div class="lenticular" id="shivabuddha" role="button" tabindex="0"
+           aria-label="ShivaBuddha edition. Activate to flip between Shiva and Buddha.">
+        <div class="tilt">
+          <img src="assets/shiva-buddha-shiva.jpg" alt="ShivaBuddha lenticular edition showing Shiva" />
+          <img class="top" src="assets/shiva-buddha-buddha.jpg" alt="" aria-hidden="true" />
+          <div class="shine"></div>
+        </div>
+      </div>
+      <div class="flip-caption">
+        <span class="state" id="shivabuddha-state" data-text="editions.shivaBuddha.flipStates.0">Shiva</span>
+        <span class="hint" data-text="editions.shivaBuddha.flipHint">Move or tap<br />to tilt it</span>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <h3 id="shivabuddha-title">ShivaBuddha — <em>ideas never die</em></h3>
+      <div data-paragraphs="editions.shivaBuddha.paragraphs">
+      <p>
+        For years, this idea lived only in my head. In 2018, Rahul and I finally filled a
+        wall with it — Shiva and Buddha together in a single six-foot painting. Later, my
+        videos were shot standing in front of that wall, and that always made me happy.
+      </p>
+      <p>
+        Then I moved away. Some time later, I heard the wall had been whitewashed. The
+        original painting was gone, forever. Copies of it exist in many places — but the
+        wall itself is lost.
+      </p>
+      <p>
+        When I felt like expanding that idea once more, this came to me. The first time, it
+        was two subjects in one picture. This time, it is two pictures on one surface.
+        Tilt it: Shiva. Tilt again: Buddha.
+      </p>
+      <p>
+        Buying art is often something ordinary people feel is not for them. But art becomes
+        truly people's art only when it reaches them — and artists have a part to play in
+        that. These small editions are one way I am trying.
+      </p>
+      </div>
+      <p class="sign" data-text="editions.shivaBuddha.sign">— Kiran</p>
+      <p class="spec"><span data-text="editions.shivaBuddha.spec">3×3 inch lenticular edition · strong magnet · </span><b data-text="editions.shivaBuddha.price">₹300 including shipping</b></p>
+      <a class="btn solid" href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener" data-instagram data-text="editions.shivaBuddha.button">Order via Instagram DM</a>
+    </div>
+  </article>
+
+  <!-- The Invite -->
+  <article class="edition flip">
+    <div class="edition-media reveal">
+      <div class="still">
+        <img src="assets/christ.jpg" alt="The Invite lenticular edition showing Jesus holding bread and wine" loading="lazy" />
+      </div>
+      <div class="flip-caption">
+        <span class="state" data-text="editions.invite.state">The Invite</span>
+        <span class="hint" data-text="editions.invite.hint">Edition<br />in preparation</span>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <h3 data-text="editions.invite.title">The Invite</h3>
+      <div data-paragraphs="editions.invite.paragraphs">
+      <p>This drawing took months of patience.</p>
+      <p>
+        In it, Jesus invites you to sit beside Him at the table, to share His bread and
+        wine — His Body and Blood — at the Last Supper.
+      </p>
+      <p>
+        Even though He is only in His mid-thirties, He appears older and wiser, as though
+        He has already lived through a lifetime of human experiences. His kind gaze stays
+        on you, patiently waiting for your response to His invitation.
+      </p>
+      </div>
+      <p class="sign" data-text="editions.invite.sign">— Kiran</p>
+      <p class="spec" data-text="editions.invite.spec">From my original Polychromos coloured-pencil drawing, 12×12 inch · 3×3 inch lenticular edition · strong magnet</p>
+      <a class="btn ghost" href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener" data-instagram data-text="editions.invite.button">Register interest on Instagram</a>
+    </div>
+  </article>
+</section>
+
+<!-- ================= SCIENCE x ART ================= -->
+<section class="science" id="science">
+  <div class="wrap">
+    <div class="science-grid">
+      <div class="reveal">
+        <p class="kicker" data-text="science.kicker">Science × Art</p>
+        <h2 data-text="science.heading">Where the two<br />worlds meet</h2>
+        <hr class="rule" />
+        <div data-paragraphs="science.paragraphs" data-para-class="lede">
+        <p class="lede">
+          My research life and my art life keep crossing paths. This small edition flips
+          between Bharati and Maitri — India's research stations in Antarctica — two
+          outposts of science at the end of the world, carried on one small surface.
+        </p>
+        <p class="lede">Tilt it, and one station becomes the other.</p>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="lenticular" id="antarctica" role="button" tabindex="0"
+             aria-label="Bharati Maitri edition. Activate to flip between the two Antarctic stations.">
+          <div class="tilt">
+            <img src="assets/bharati.jpg" alt="Lenticular edition showing Bharati station, Antarctica" loading="lazy" />
+            <img class="top" src="assets/maitri.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <div class="shine"></div>
+          </div>
+        </div>
+        <div class="flip-caption">
+          <span class="state" id="antarctica-state" data-text="science.flipStates.0">Bharati</span>
+          <span class="hint" data-text="science.flipHint">Move or tap<br />to tilt it</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMISSIONS ================= -->
+<section class="commissions" id="commissions">
+  <p class="kicker reveal" data-text="commissions.kicker">Commissions</p>
+  <h2 class="reveal" data-text="commissions.heading">A portrait of someone<br />you love, drawn by hand</h2>
+  <p class="lede reveal" data-text="commissions.text">For ordering commissioned artwork, or to buy paintings and prints, message me on Instagram. Tell me whose portrait you have in mind, and we will take it from there.</p>
+  <a class="btn solid reveal d1" href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener" data-instagram data-text="commissions.button">
+    @shades_by_kiran on Instagram
+  </a>
+</section>
+
+<footer>
+  <span class="fbrand" data-brand>Shades <em style="color:var(--gold)">by Kiran</em></span>
+  <span data-text="footer.text">Scientist by profession, artist by passion.</span>
+  <a href="https://www.instagram.com/shades_by_kiran" target="_blank" rel="noopener" data-instagram data-text="footer.instagramLabel">Instagram ↗</a>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork enlarged">
+  <button type="button" class="close" id="lightbox-close" aria-label="Close">✕</button>
+  <button type="button" class="nav prev" id="lightbox-prev" aria-label="Previous artwork">‹</button>
+  <figure>
+    <img id="lightbox-img" alt="" />
+    <figcaption aria-live="polite">
+      <div class="lb-title" id="lightbox-title"></div>
+      <div class="lb-meta" id="lightbox-meta"></div>
+    </figcaption>
+  </figure>
+  <button type="button" class="nav next" id="lightbox-next" aria-label="Next artwork">›</button>
+</div>
+
+<script src="assets/content.js"></script>
+<script src="assets/gallery-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================================================================
+     WRITINGS — rendered from SITE_TEXT in assets/content.js.
+     Edit that file to change any words on the site. If it fails to
+     load, the fallback text already in the HTML stays visible.
+     ================================================================ */
+  (function renderText(){
+    if (typeof SITE_TEXT === "undefined" || !SITE_TEXT) return;
+    var T = SITE_TEXT;
+    function lookup(path){
+      var cur = T, parts = path.split(".");
+      for (var i = 0; i < parts.length; i++){
+        if (cur == null) return undefined;
+        cur = cur[parts[i]];
+      }
+      return cur;
+    }
+    function setMultiline(el, text){
+      el.textContent = "";
+      String(text).split("\n").forEach(function(line, i){
+        if (i > 0) el.appendChild(document.createElement("br"));
+        el.appendChild(document.createTextNode(line));
+      });
+    }
+    if (T.pageTitle) document.title = T.pageTitle;
+    if (T.metaDescription){
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", T.metaDescription);
+    }
+    document.querySelectorAll("[data-text]").forEach(function(el){
+      var value = lookup(el.getAttribute("data-text"));
+      if (typeof value === "string") setMultiline(el, value);
+    });
+    document.querySelectorAll("[data-paragraphs]").forEach(function(box){
+      var paras = lookup(box.getAttribute("data-paragraphs"));
+      if (!Array.isArray(paras)) return;
+      var cls = box.getAttribute("data-para-class") || "";
+      box.textContent = "";
+      paras.forEach(function(text){
+        String(text).split(/\n\s*\n/).forEach(function(chunk){
+          var p = document.createElement("p");
+          if (cls) p.className = cls;
+          p.textContent = chunk.trim();
+          box.appendChild(p);
+        });
+      });
+    });
+    if (T.brand){
+      document.querySelectorAll("[data-brand]").forEach(function(el){
+        el.textContent = "";
+        el.appendChild(document.createTextNode(T.brand.first || ""));
+        var em = document.createElement("em");
+        em.textContent = T.brand.italic || "";
+        el.appendChild(em);
+      });
+    }
+    var heroTitle = document.getElementById("hero-title");
+    if (heroTitle && T.hero){
+      heroTitle.textContent = "";
+      heroTitle.appendChild(document.createTextNode(T.hero.titleLine1 || ""));
+      heroTitle.appendChild(document.createElement("br"));
+      var heroEm = document.createElement("em");
+      heroEm.textContent = T.hero.titleLine2 || "";
+      heroTitle.appendChild(heroEm);
+    }
+    var shivaTitle = document.getElementById("shivabuddha-title");
+    if (shivaTitle && T.editions && T.editions.shivaBuddha){
+      shivaTitle.textContent = "";
+      shivaTitle.appendChild(document.createTextNode(T.editions.shivaBuddha.title || ""));
+      var shivaEm = document.createElement("em");
+      shivaEm.textContent = T.editions.shivaBuddha.titleItalic || "";
+      shivaTitle.appendChild(shivaEm);
+    }
+    if (T.instagramUrl){
+      document.querySelectorAll("[data-instagram]").forEach(function(a){
+        a.setAttribute("href", T.instagramUrl);
+      });
+    }
+  })();
+
+  /* Gallery drawings come from assets/gallery-data.js (GALLERY list).
+     Entries with show: false are hidden everywhere — grid, counts,
+     filter chips and lightbox. Writings come from assets/content.js. */
+  var ALL_WORKS = (typeof GALLERY !== "undefined" && Array.isArray(GALLERY)) ? GALLERY : [];
+  var MEDIUM_ORDER = (typeof GALLERY_MEDIUM_ORDER !== "undefined" && Array.isArray(GALLERY_MEDIUM_ORDER))
+    ? GALLERY_MEDIUM_ORDER : [];
+
+  (function buildGallery(){
+    var grid = document.getElementById("gallery-grid");
+    var filters = document.getElementById("gallery-filters");
+    var count = document.getElementById("gallery-count");
+    var moreWrap = document.getElementById("gallery-more");
+    var moreBtn = document.getElementById("gallery-more-btn");
+    var remaining = document.getElementById("gallery-remaining");
+    if (!grid || !filters) return;
+
+    var BATCH = 24;
+    function mediumRank(m){
+      var i = MEDIUM_ORDER.indexOf(m);
+      return i === -1 ? MEDIUM_ORDER.length : i;
+    }
+    var works = ALL_WORKS.filter(function(w){ return w && w.show !== false; })
+      .slice().sort(function(a, b){
+      return mediumRank(a.medium) - mediumRank(b.medium);
+    });
+    var mediums = [], counts = {};
+    works.forEach(function(w){
+      if (mediums.indexOf(w.medium) === -1) mediums.push(w.medium);
+      counts[w.medium] = (counts[w.medium] || 0) + 1;
+    });
+
+    var currentMedium = "All";
+    var filtered = works;
+    var shownLimit = BATCH;
+
+    function thumbSrc(w){
+      return w.thumb || w.image ||
+        (w.file ? "assets/gallery-thumbs/" + w.file : "");
+    }
+    function fullSrc(w){
+      return w.image || (w.file ? "assets/gallery/" + w.file : "");
+    }
+
+    function cardFor(w){
+      if (w._card) return w._card;
+      var fig = document.createElement("figure");
+      fig.className = "art";
+      var frame = document.createElement("button");
+      frame.type = "button";
+      frame.className = "frame";
+      frame.setAttribute("aria-label", "View larger: " + w.title + " (" + w.medium + ")");
+      var img = document.createElement("img");
+      img.src = thumbSrc(w);
+      img.alt = w.title + " — " + w.medium;
+      img.width = w.width || 1200;
+      img.height = w.height || 900;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = function(){
+        img.onerror = null;
+        if (fullSrc(w) && img.src.indexOf(fullSrc(w)) === -1) img.src = fullSrc(w);
+      };
+      frame.appendChild(img);
+      frame.addEventListener("click", function(){
+        openLightbox(filtered.indexOf(w), frame);
+      });
+      var cap = document.createElement("figcaption");
+      var strong = document.createElement("strong");
+      strong.textContent = w.title;
+      var tag = document.createElement("span");
+      tag.className = "medium";
+      tag.textContent = w.medium;
+      cap.appendChild(strong);
+      cap.appendChild(tag);
+      fig.appendChild(frame);
+      fig.appendChild(cap);
+      w._card = fig;
+      return fig;
+    }
+
+    function columnCount(){
+      var vw = window.innerWidth;
+      if (vw >= 1100) return 4;
+      if (vw >= 760) return 3;
+      return 2;
+    }
+    var lastCols = columnCount();
+
+    function render(animateFrom){
+      var n = columnCount();
+      lastCols = n;
+      grid.textContent = "";
+      var cols = [], heights = [];
+      for (var c = 0; c < n; c++){
+        var col = document.createElement("div");
+        col.className = "col";
+        grid.appendChild(col);
+        cols.push(col);
+        heights.push(0);
+      }
+      var visible = filtered.slice(0, shownLimit);
+      visible.forEach(function(w, i){
+        var shortest = 0;
+        for (var c = 1; c < n; c++) if (heights[c] < heights[shortest]) shortest = c;
+        var card = cardFor(w);
+        cols[shortest].appendChild(card);
+        heights[shortest] += (w.height || 900) / (w.width || 1200) + 0.34;
+        if (!reduced && card.animate && i >= animateFrom){
+          card.animate(
+            [{ opacity: 0, transform: "translateY(18px)" },
+             { opacity: 1, transform: "none" }],
+            { duration: 480, delay: Math.min(i - animateFrom, 11) * 45,
+              easing: "cubic-bezier(.2,.65,.25,1)", fill: "backwards" }
+          );
+        }
+      });
+      var shown = visible.length, total = filtered.length;
+      if (count){
+        count.innerHTML = "";
+        var b = document.createElement("b");
+        b.textContent = shown === total
+          ? total + (total === 1 ? " work" : " works")
+          : "Showing " + shown + " of " + total + " works";
+        count.appendChild(b);
+        count.appendChild(document.createTextNode(
+          currentMedium === "All" ? " · sorted by medium" : " · " + currentMedium));
+      }
+      if (moreWrap){
+        var left = total - shown;
+        moreWrap.hidden = left <= 0;
+        if (left > 0 && remaining){
+          remaining.textContent = left + (left === 1 ? " more work" : " more works") +
+            (currentMedium === "All" ? " in the gallery" : " in " + currentMedium);
+        }
+      }
+    }
+
+    function applyFilter(medium){
+      currentMedium = medium;
+      filtered = medium === "All" ? works
+        : works.filter(function(w){ return w.medium === medium; });
+      shownLimit = BATCH;
+      render(0);
+    }
+
+    ["All"].concat(mediums).forEach(function(medium, idx){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.appendChild(document.createTextNode(medium));
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = medium === "All" ? works.length : counts[medium];
+      chip.appendChild(n);
+      chip.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+      chip.addEventListener("click", function(){
+        if (currentMedium === medium) return;
+        filters.querySelectorAll(".chip").forEach(function(c){
+          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+        });
+        applyFilter(medium);
+      });
+      filters.appendChild(chip);
+    });
+
+    if (moreBtn){
+      moreBtn.addEventListener("click", function(){
+        var from = Math.min(shownLimit, filtered.length);
+        shownLimit += BATCH;
+        render(from);
+      });
+    }
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){
+        if (columnCount() !== lastCols) render(Infinity);
+      }, 160);
+    });
+
+    /* ---------- lightbox: prev/next within the current filter ---------- */
+    var box = document.getElementById("lightbox");
+    var boxImg = document.getElementById("lightbox-img");
+    var boxTitle = document.getElementById("lightbox-title");
+    var boxMeta = document.getElementById("lightbox-meta");
+    var closeBtn = document.getElementById("lightbox-close");
+    var lbIndex = 0, lastFocus = null;
+
+    function showLightbox(i){
+      lbIndex = (i + filtered.length) % filtered.length;
+      var w = filtered[lbIndex];
+      boxImg.src = fullSrc(w);
+      boxImg.alt = w.title + " — " + w.medium;
+      boxTitle.textContent = w.title;
+      boxMeta.textContent = "";
+      var gold = document.createElement("span");
+      gold.className = "gold";
+      gold.textContent = w.medium;
+      boxMeta.appendChild(gold);
+      boxMeta.appendChild(document.createTextNode(
+        "  ·  " + (lbIndex + 1) + " of " + filtered.length));
+      [lbIndex - 1, lbIndex + 1].forEach(function(j){
+        var n = filtered[(j + filtered.length) % filtered.length];
+        if (n) { var pre = new Image(); pre.src = fullSrc(n); }
+      });
+    }
+    function openLightbox(i, trigger){
+      if (i < 0 || !filtered.length) return;
+      lastFocus = trigger || document.activeElement;
+      showLightbox(i);
+      box.classList.add("open");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+    function closeLightbox(){
+      box.classList.remove("open");
+      document.body.style.overflow = "";
+      boxImg.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    closeBtn.addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-prev").addEventListener("click", function(){ showLightbox(lbIndex - 1); });
+    document.getElementById("lightbox-next").addEventListener("click", function(){ showLightbox(lbIndex + 1); });
+    box.addEventListener("click", function(e){ if (e.target === box) closeLightbox(); });
+    document.addEventListener("keydown", function(e){
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+      else if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+      else if (e.key === "Home") showLightbox(0);
+      else if (e.key === "End") showLightbox(filtered.length - 1);
+    });
+    var touchX = null;
+    box.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function(e){
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 48) showLightbox(lbIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    applyFilter("All");
+  })();
+
+  /* lenticular flip cards: tilt with pointer, tap / Enter to flip */
+  function lenticular(id, stateId, labels){
+    var card = document.getElementById(id);
+    if (!card) return;
+    var tilt = card.querySelector(".tilt");
+    var state = document.getElementById(stateId);
+    function set(showTop){
+      card.classList.toggle("show-top", showTop);
+      if (state) state.textContent = showTop ? labels[1] : labels[0];
+    }
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;   /* 0..1 */
+      var y = (e.clientY - r.top) / r.height;
+      if (!reduced) {
+        tilt.style.transform =
+          "rotateY(" + ((x - .5) * 16).toFixed(2) + "deg) rotateX(" + ((.5 - y) * 10).toFixed(2) + "deg)";
+      }
+      set(x > .5);
+    });
+    card.addEventListener("pointerleave", function(){
+      tilt.style.transform = "";
+    });
+    card.addEventListener("click", function(){
+      set(!card.classList.contains("show-top"));
+    });
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        set(!card.classList.contains("show-top"));
+      }
+    });
+  }
+  var T = (typeof SITE_TEXT !== "undefined") ? SITE_TEXT : null;
+  lenticular("shivabuddha", "shivabuddha-state",
+    (T && T.editions && T.editions.shivaBuddha.flipStates) || ["Shiva", "Buddha"]);
+  lenticular("antarctica", "antarctica-state",
+    (T && T.science && T.science.flipStates) || ["Bharati", "Maitri"]);
+
+})();
+</script>
+</body>
+</html>
