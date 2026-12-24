@@ -37,6 +37,7 @@ var SITE_TEXT = {
     story: "Story",
     gallery: "Gallery",
     editions: "Editions",
+    tools: "Tools",
     commissions: "Commissions"
   },
 
@@ -121,6 +122,14 @@ var SITE_TEXT = {
     ],
     flipStates: ["Bharati", "Maitri"],
     flipHint: "Move or tap\nto tilt it"
+  },
+
+  /* ---------- Free tool: Drawing Assistant ---------- */
+  tools: {
+    kicker: "Free tool",
+    heading: "Drawing Assistant —\ngrid your reference, free",
+    text: "The grid method, without the maths headache. Upload a reference photo, overlay a proportional grid, set your paper size, and download a printable PDF. I built it for my own portrait work — use it for yours.",
+    button: "Open Drawing Assistant ↗"
   },
 
   /* ---------- Commissions ---------- */
